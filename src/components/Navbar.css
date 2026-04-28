@@ -1,0 +1,212 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(248, 249, 252, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.navbar--scrolled {
+    background: rgba(248, 249, 252, 0.92);
+    border-bottom-color: var(--border);
+    box-shadow: 0 2px 20px rgba(15, 22, 35, 0.06);
+}
+
+.navbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--nav-h);
+    gap: 24px;
+}
+
+.navbar__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.navbar__logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: var(--shadow-accent);
+}
+
+.navbar__logo-text {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+}
+
+.navbar__links {
+    display: flex;
+    list-style: none;
+    gap: 4px;
+}
+
+.navbar__link {
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-full);
+    transition: color 0.2s, background 0.2s;
+}
+
+.navbar__link:hover {
+    color: var(--text-primary);
+    background: var(--bg-subtle);
+}
+
+.navbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.navbar__dropdown-wrap {
+    position: relative;
+}
+
+.navbar__login-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.navbar__dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    min-width: 200px;
+    padding: 8px;
+    z-index: 999;
+}
+
+.navbar__dropdown-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    padding: 4px 10px 8px;
+}
+
+.navbar__dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 10px;
+    background: none;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s, color 0.15s;
+}
+
+.navbar__dropdown-item:hover {
+    background: var(--accent-light);
+    color: var(--accent);
+}
+
+.navbar__dropdown-icon {
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.navbar__hamburger {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 7px;
+    cursor: pointer;
+    color: var(--text-primary);
+    transition: background 0.2s;
+}
+
+.navbar__hamburger:hover {
+    background: var(--border);
+}
+
+.navbar__mobile {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0 16px;
+}
+
+.navbar__mobile-link {
+    display: block;
+    padding: 11px 20px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+    background: none;
+    border: none;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    text-align: left;
+}
+
+.navbar__mobile-link:hover {
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+}
+
+.navbar__mobile-role {
+    font-size: 14px;
+    padding-left: 28px;
+}
+
+.navbar__mobile-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 8px 0;
+}
+
+@media (max-width: 768px) {
+    .navbar__links {
+        display: none;
+    }
+
+    .navbar__hamburger {
+        display: flex;
+    }
+
+    .navbar__login-btn {
+        display: none;
+    }
+}
